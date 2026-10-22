@@ -1,46 +1,58 @@
+strict_mode = false
+cache = true
+separator_aware = true
+dir_length = 2
+# macOS: bring this app to the front after a connect made from outside tmux
+# (leaderkey, osascript), so the session you asked for is the one in front of you.
+terminal = "ghostty"
+
+import = [
+  "~/.config/sesh/configs/configs.toml",
+]
+
+sort_order = [
+  "tmux",                # live sessions stay pinned on top
+  ["config", "zoxide"],  # merged, ordered by zoxide score
+]
+
+[browser]
+application = "Chrome"
+
+[tui]
+show_icons = true
+show_windows = true
+prompt = "⚡"
+group_separator = true
+placeholder = "Choose a session"
+preview = true
+
 [default_session]
 name = "default"
-#path = "~/code/dotfiles"
-#default_startup_script = "~/.config/sesh/scripts/default"
-#startup_command = "nvim -c \":Telescope find_files\""
-
-#[[session]]
-#name = "code 💻"
-#path = "~/Documents/dev"
-#startup_script = "~/.config/sesh/scripts/node-pnpm"
-
-[[session]]
-name = "tmux config"
-path = "~/.config/tmux"
-startup_command = "nvim tmux.conf"
-preview_command = "bat --color=always ~/.config/tmux/tmux.conf"
 
 [[session]]
 name = "Home 🏡"
 path = "~"
 startup_command = "l"
 
-
 [[session]]
-name = "Downloads 📥"
+name = "Downloads"
 path = "~/Downloads"
 startup_command = "y"
+icon = "📥"
+alias = "dd"
+alias_auto_connect = true
+preview_command = "ls ~/Downloads/"
 
 [[session]]
-name = "second brain 🧠"
+name = "second brain"
+icon = "🧠"
 path = "~/Documents/notes"
+alias = "oo"
 startup_command = "nvim +'Obsidian today' && exit"
-
-[[session]]
-name = "avantos/review 👀️"
-path = "~/dev/a/avantos/review"
-startup_command = "gh dash"
+preview_command = "/Users/nadim/.local/bin/obsidian-tasks"
 
 [[session]]
 name = "avantos/main"
+icon = "A"
 path = "~/dev/a/avantos/main"
-
-[[session]]
-name = "avantos/build 👷‍♂️"
-path = "~/dev/a/avantos/build"
 

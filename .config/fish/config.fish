@@ -18,6 +18,9 @@ alias la='ls -A'
 alias lla='l -a'
 alias lt='ls --tree'
 
+# workmux
+alias wm='workmux'
+
 # Get External IP
 alias getip='curl -s https://ipinfo.io/json | jq'
 

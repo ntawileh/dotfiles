@@ -101,10 +101,15 @@ result-*
 
 *.rdb
 
-### JS 
+### JS
 node_modules
 dist
 
 ###
 # custom stuff
 coverage.txt
+
+**/.claude/settings.local.json
+
+## workmux
+.workmux.yaml
